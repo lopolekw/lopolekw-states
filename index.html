@@ -419,7 +419,7 @@ form.addEventListener("submit", async function(e) {
     console.error("Ошибка отправки заявки:", error);
 
     message.textContent =
-      "Не удалось отправить заявку. Попробуй позже.";
+      "Ошибка: " + error.message;
 
     message.className = "error";
 
