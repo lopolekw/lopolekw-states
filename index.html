@@ -1,1 +1,564 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOPOLEKW STATES</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #100b0d;
+    color: #fff;
+    line-height: 1.6;
+}
+
+header {
+    background: #1b1013;
+    border-bottom: 2px solid #a51f32;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+header h1 {
+    color: #e83b50;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+nav {
+    text-align: center;
+    padding: 14px;
+    background: #170e11;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+nav a:hover {
+    color: #ef5264;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 15px;
+    background: #211216;
+    border: 1px solid #762332;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.hero h2 {
+    color: #ed455b;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section {
+    background: #1b1215;
+    border: 1px solid #51202b;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.section h2 {
+    color: #ed455b;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    background: #100b0d;
+    color: white;
+    border: 1px solid #66303a;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #ef5264;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+small {
+    color: #aaa;
+    display: block;
+    margin-top: 5px;
+}
+
+.limits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #b9233b;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #df354e;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.notice {
+    background: #29171c;
+    border-left: 4px solid #d7354d;
+    padding: 13px;
+    margin-top: 15px;
+    color: #ddd;
+    border-radius: 4px;
+}
+
+#message {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 7px;
+    display: none;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    display: block !important;
+    background: #17351f;
+    color: #a7f0b5;
+}
+
+.error {
+    display: block !important;
+    background: #421820;
+    color: #ffb1ba;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    border-top: 1px solid #51202b;
+}
+
+@media(max-width: 550px) {
+    .limits {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LOPOLEKW STATES</h1>
+    <p>Создавай собственное государство на сервере LOPOLEKW</p>
+</header>
+
+<nav>
+    <a href="#about">О проекте</a>
+    <a href="#rules">Требования</a>
+    <a href="#application">Создать государство</a>
+</nav>
+
+<main class="container">
+
+<section class="hero" id="about">
+    <h2>Создай своё государство</h2>
+    <p>
+        Выбери название, придумай столицу, определи форму
+        правления и начни развивать собственное государство.
+    </p>
+</section>
+
+<section class="section" id="rules">
+    <h2>Перед подачей заявки</h2>
+
+    <p>Перед заполнением формы ознакомься с требованиями:</p>
+
+    <div class="notice">
+        • Названия государства и столицы, а также ник основателя
+        не должны содержать маты, оскорбления, запрещённые
+        выражения или экстремистские отсылки.
+        <br><br>
+        • Максимальная территория — 150 × 150 блоков.
+        <br><br>
+        • Максимальная высота построек — 170 блоков.
+        <br><br>
+        • Описание государства и его целей — минимум 5 предложений.
+        <br><br>
+        • Telegram для связи обязателен.
+        <br><br>
+        • Каждая заявка проходит проверку администрации.
+    </div>
+</section>
+
+<section class="section" id="application">
+
+    <h2>Заявка на создание государства</h2>
+
+    <form id="stateForm">
+
+        <label for="stateName">Название государства *</label>
+        <input
+            id="stateName"
+            type="text"
+            maxlength="50"
+            placeholder="Например: Республика Лополевск"
+            required
+        >
+
+        <label for="founder">Ник основателя *</label>
+        <input
+            id="founder"
+            type="text"
+            maxlength="32"
+            placeholder="Твой игровой ник"
+            required
+        >
+
+        <label for="capital">Название столицы *</label>
+        <input
+            id="capital"
+            type="text"
+            maxlength="50"
+            placeholder="Название главного города"
+            required
+        >
+
+        <label for="government">Форма правления *</label>
+        <select id="government" required>
+            <option value="">Выбери форму правления</option>
+            <option value="Монархия">Монархия</option>
+            <option value="Республика">Республика</option>
+            <option value="Федерация">Федерация</option>
+            <option value="Диктатура">Диктатура</option>
+            <option value="Другая">Другая</option>
+        </select>
+
+        <small>
+            Монархия — правит монарх. Республика — глава выбирается.
+            Федерация — объединение регионов. Диктатура — власть
+            сосредоточена у одного руководителя.
+        </small>
+
+        <label>Предполагаемая территория *</label>
+
+        <div class="limits">
+            <div>
+                <small>Ширина (блоки)</small>
+                <input id="width" type="number" min="1" max="150" required>
+            </div>
+
+            <div>
+                <small>Длина (блоки)</small>
+                <input id="length" type="number" min="1" max="150" required>
+            </div>
+
+            <div>
+                <small>Высота (блоки)</small>
+                <input id="height" type="number" min="1" max="170" required>
+            </div>
+        </div>
+
+        <small>
+            Максимум: 150 блоков в ширину, 150 в длину
+            и 170 блоков в высоту.
+        </small>
+
+        <label for="description">
+            Описание государства и его цели *
+        </label>
+
+        <textarea
+            id="description"
+            maxlength="3000"
+            placeholder="Расскажи о своём государстве, его целях, развитии, планах и устройстве..."
+            required
+        ></textarea>
+
+        <small id="sentenceCounter">
+            Минимум 5 предложений.
+        </small>
+
+        <label for="telegram">Telegram для связи *</label>
+
+        <input
+            id="telegram"
+            type="text"
+            maxlength="100"
+            placeholder="@username"
+            required
+        >
+
+        <small>
+            Укажи свой Telegram username, чтобы администрация
+            могла связаться с тобой по заявке.
+        </small>
+
+        <button id="submitButton" type="submit">
+            Отправить заявку
+        </button>
+
+        <div id="message"></div>
+
+    </form>
+</section>
+
+</main>
+
+<footer>
+    LOPOLEKW STATES © 2026
+    <br>
+    Проект сервера LOPOLEKW
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://flatjwwiarwvxoozxfnt.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_zrwCAj5X0ekQ6UmD6XXzJg_lIYdFM9";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const form = document.getElementById("stateForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitButton");
+
+const fields = {
+    stateName: document.getElementById("stateName"),
+    founder: document.getElementById("founder"),
+    capital: document.getElementById("capital"),
+    government: document.getElementById("government"),
+    width: document.getElementById("width"),
+    length: document.getElementById("length"),
+    height: document.getElementById("height"),
+    description: document.getElementById("description"),
+    telegram: document.getElementById("telegram")
+};
+
+// Базовый список запрещённых выражений.
+// Окончательное решение по заявке принимает администрация.
+const blockedWords = [
+    "хуй", "пизд", "еба", "бля", "мудак",
+    "сука", "гандон", "шлюх",
+    "fuck", "shit", "bitch",
+    "hitler", "гитлер", "адольф",
+    "нацист", "нацизм", "nazi",
+    "heil hitler"
+];
+
+function containsBlockedWords(value) {
+    const normalized = value
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[^a-zа-я0-9]+/g, " ");
+
+    return blockedWords.some(word => {
+        const normalizedWord = word
+            .toLowerCase()
+            .replace(/ё/g, "е");
+
+        return normalized.includes(normalizedWord);
+    });
+}
+
+function countSentences(value) {
+    return (value.match(/[.!?]+/g) || []).length;
+}
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type;
+}
+
+fields.description.addEventListener("input", () => {
+    const count = countSentences(fields.description.value);
+
+    document.getElementById("sentenceCounter").textContent =
+        "Предложений: " + count + " из 5 необходимых.";
+});
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    message.className = "";
+    message.style.display = "none";
+
+    const stateName = fields.stateName.value.trim();
+    const founder = fields.founder.value.trim();
+    const capital = fields.capital.value.trim();
+    const government = fields.government.value;
+    const width = Number(fields.width.value);
+    const length = Number(fields.length.value);
+    const height = Number(fields.height.value);
+    const description = fields.description.value.trim();
+    const telegram = fields.telegram.value.trim();
+
+    if (!stateName || !founder || !capital || !government ||
+        !description || !telegram) {
+        showMessage("Заполни все обязательные поля.", "error");
+        return;
+    }
+
+    if (
+        containsBlockedWords(stateName) ||
+        containsBlockedWords(founder) ||
+        containsBlockedWords(capital)
+    ) {
+        showMessage(
+            "Название государства, ник основателя или столица содержат запрещённые выражения.",
+            "error"
+        );
+        return;
+    }
+
+    if (
+        !Number.isInteger(width) || width < 1 || width > 150 ||
+        !Number.isInteger(length) || length < 1 || length > 150
+    ) {
+        showMessage(
+            "Ширина и длина территории не должны превышать 150 блоков.",
+            "error"
+        );
+        return;
+    }
+
+    if (!Number.isInteger(height) || height < 1 || height > 170) {
+        showMessage(
+            "Высота не должна превышать 170 блоков.",
+            "error"
+        );
+        return;
+    }
+
+    if (countSentences(description) < 5) {
+        showMessage(
+            "Описание должно содержать минимум 5 предложений.",
+            "error"
+        );
+        return;
+    }
+
+    if (!/^@[a-zA-Z0-9_]{5,32}$/.test(telegram) &&
+        !/^https?:\/\/t\.me\/[a-zA-Z0-9_]{5,32}\/?$/.test(telegram)) {
+        showMessage(
+            "Укажи корректный Telegram username или ссылку t.me.",
+            "error"
+        );
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Отправка...";
+
+    try {
+        const territory =
+            "Ширина: " + width +
+            " блоков; длина: " + length +
+            " блоков; высота: " + height + " блоков.";
+
+        const { data, error } = await supabaseClient
+            .from("state_applications")
+            .insert([{
+                state_name: stateName,
+                founder: founder,
+                capital: capital,
+                government: government,
+                territory: territory,
+                description: description,
+                telegram: telegram,
+                status: "pending"
+            }])
+            .select("id")
+            .single();
+
+        if (error) {
+            throw error;
+        }
+
+        form.reset();
+
+        document.getElementById("sentenceCounter").textContent =
+            "Минимум 5 предложений.";
+
+        showMessage(
+            "Заявка успешно отправлена! Она поступила администрации на рассмотрение.",
+            "success"
+        );
+
+    } catch (error) {
+        console.error("Ошибка Supabase:", error);
+
+        showMessage(
+            "Не удалось отправить заявку: " + error.message,
+            "error"
+        );
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Отправить заявку";
+    }
+});
+</script>
+
+</body>
+</html>
+
